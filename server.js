@@ -158,7 +158,7 @@ app.use((req, res, next) => {
 // healthz check endpoint
 app.get('/healthz', (req, res) => {
   res.json({
-    status: 'healthzy',
+    status: 'healthy',
     timestamp: new Date().toISOString(),
     config: {
       containerId: config.containerId,
