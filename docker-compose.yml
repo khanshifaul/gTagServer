@@ -1,0 +1,31 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  custom-sgtm:
+    build: .
+    container_name: custom-sgtm-server
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      - NODE_ENV=production
+      - CONTAINER_ID=GTM-KB82L74N
+      - RUN_AS_PREVIEW_SERVER=true
+      - PREVIEW_SERVER_URL=https://bikobazaar.xyz:8080
+      - GTM_PREVIEW_HEADER=ZW52LTEyfGhQeUxGMVRKRVNxRGJ3LS0wNTEtZWd8MTk4NzU0MDZiYzk3Mjc3MWI1YTI2
+      - PORT=8081
+    volumes:
+      - ./logs:/usr/src/app/logs
+    networks:
+      - sgtm-network
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  sgtm-network:
+    driver: bridge
